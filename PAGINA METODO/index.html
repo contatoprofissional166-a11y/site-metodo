@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Método Facilitador de Tempo — TikTok Shop 100% Orgânico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060911;
+      --bg-card: rgba(13, 18, 30, 0.82);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --tt-red: #fe2c55;
+      --tt-blue: #25f4ee;
+      --royal-blue: #2563eb;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(254, 44, 85, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 50% 78%, rgba(254, 44, 85, 0.12) 0%, transparent 52%),
+        #060911;
+    }
+
+    .blur-icon {
+      position: absolute;
+      opacity: 0.22;
+      filter: blur(7px);
+      user-select: none;
+      animation: floatSlow 14s ease-in-out infinite alternate;
+    }
+
+    .blur-tt-1 { top: 8%; right: -16px; width: 120px; height: 120px; transform: rotate(12deg); filter: blur(7px); opacity: 0.28; }
+    .blur-tt-2 { top: 48%; left: -22px; width: 130px; height: 130px; transform: rotate(-14deg); filter: blur(9px); opacity: 0.2; animation-delay: -4s; }
+    .blur-tt-3 { bottom: 10%; right: 5%; width: 105px; height: 105px; transform: rotate(10deg); filter: blur(8px); opacity: 0.18; animation-delay: -7s; }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) rotate(-10deg); }
+      100% { transform: translateY(-16px) rotate(-4deg); }
+    }
+
+    .topbar-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 17, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .topbar-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tt-red);
+      box-shadow: 0 0 10px var(--tt-red);
+    }
+
+    .topbar-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .strategy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+
+    .strategy-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60a5fa;
+    }
+
+    .hero h1 {
+      margin-top: 16px;
+      font-size: clamp(1.85rem, 6.2vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero h1 .hl-blue {
+      color: #60a5fa;
+    }
+
+    .hero h1 .hl-red {
+      background: linear-gradient(95deg, #fe2c55, #ff5c7c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin: 14px auto 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    .hero-sub strong {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .author-fade-wrapper {
+      position: relative;
+      width: 210px;
+      max-width: 60%;
+      margin: 22px auto 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .author-fade-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.34), rgba(254, 44, 85, 0.22), transparent 72%);
+      filter: blur(18px);
+      z-index: 0;
+    }
+
+    .author-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border-radius: 24px;
+      -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 44%, #000 54%, rgba(0, 0, 0, 0.45) 76%, transparent 98%);
+      mask-image: radial-gradient(ellipse 76% 78% at 50% 44%, #000 54%, rgba(0, 0, 0, 0.45) 76%, transparent 98%);
+    }
+
+    .author-caption {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(95deg, #fe2c55 0%, #e11d48 52%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 30px -8px rgba(254, 44, 85, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -8px rgba(254, 44, 85, 0.68); }
+    .cta-note { margin-top: 8px; font-size: 0.76rem; color: var(--text-muted); }
+
+    .section { margin-top: 34px; }
+    .section-label { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #60a5fa; margin-bottom: 6px; }
+    .section-title { font-size: 1.32rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 14px; }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(59, 130, 246, 0.24); border-radius: 14px; padding: 12px 8px; text-align: center; }
+    .stat-num { display: block; font-size: 1.18rem; font-weight: 900; background: linear-gradient(90deg, #60a5fa, #fe2c55); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-desc { display: block; font-size: 0.71rem; color: var(--text-muted); margin-top: 3px; line-height: 1.25; }
+
+    .story-text p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 12px; }
+    .story-text p:last-child { margin-bottom: 0; }
+
+    .proof-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .proof-shots img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); }
+
+    .carousel-card { padding: 12px; }
+    .carousel-viewport { overflow: hidden; border-radius: 16px; position: relative; }
+    .carousel-track { display: flex; transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .carousel-slide { min-width: 100%; display: flex; flex-direction: column; }
+
+    .wa-screen {
+      position: relative;
+      background-color: #0b141a;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M26 30l3 3 5-6'/%3E%3Cpath d='M85 20h18v22H85z'/%3E%3Cpath d='M89 26h10M89 31h7'/%3E%3Cpath d='M140 24c6-6 14 2 8 8l-8 8-8-8c-4-4 2-10 8-8z'/%3E%3Cpath d='M24 85l10-6 10 6v14H24z'/%3E%3Ccircle cx='92' cy='92' r='11'/%3E%3Cpath d='M92 86v6l4 3'/%3E%3Cpath d='M138 82h18l-3 18h-12z'/%3E%3Cpath d='M25 142h18v12H25z'/%3E%3Ccircle cx='90' cy='148' r='9'/%3E%3Cpath d='M135 145h22M146 134v22'/%3E%3C/g%3E%3C/svg%3E");
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .wa-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #111b21;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .wa-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .wa-back { color: #aebac1; font-size: 1.15rem; line-height: 1; padding-right: 2px; }
+
+    .wa-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .wa-avatar-male { background: #2b5278; }
+    .wa-avatar-female { background: #7a2e4d; }
+
+    .wa-name-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .wa-name-wrap strong { font-size: 0.9rem; font-weight: 700; color: #e9edef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-name-wrap span { font-size: 0.68rem; color: #8696a0; }
+
+    .wa-topbar-actions { display: flex; align-items: center; gap: 14px; color: #aebac1; font-size: 0.85rem; font-weight: 600; flex-shrink: 0; }
+    .wa-messages { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .wa-date-chip { align-self: center; background: #182229; color: #8696a0; font-size: 0.68rem; font-weight: 600; padding: 3px 10px; border-radius: 7px; margin-bottom: 2px; }
+    .wa-bubble { max-width: 86%; padding: 8px 10px 6px; border-radius: 8px; font-size: 0.84rem; line-height: 1.4; }
+    .wa-bubble-in { align-self: flex-start; background: #202c33; color: #e9edef; border-top-left-radius: 2px; }
+    .wa-bubble-out { align-self: flex-end; background: #005c4b; color: #e9edef; border-top-right-radius: 2px; }
+    .wa-sender { display: block; font-size: 0.68rem; font-weight: 700; color: #53bdeb; margin-bottom: 2px; }
+
+    .wa-media-bubble { align-self: flex-start; max-width: 82%; background: #202c33; border-radius: 8px; border-top-left-radius: 2px; padding: 5px; overflow: hidden; }
+    .wa-media-bubble img { width: 100%; max-height: 215px; object-fit: contain; background: #0b141a; border-radius: 6px; display: block; }
+
+    .wa-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 3px; font-size: 0.66rem; color: rgba(233, 237, 239, 0.65); }
+    .wa-checks { color: #53bdeb; font-weight: 700; letter-spacing: -1px; }
+
+    .wa-inputbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #111b21; border-top: 1px solid rgba(255, 255, 255, 0.06); color: #8696a0; font-size: 0.78rem; }
+    .wa-plus { font-size: 1.15rem; color: #8696a0; line-height: 1; }
+    .wa-field { flex: 1; background: #202c33; border-radius: 18px; padding: 7px 12px; color: #8696a0; font-size: 0.75rem; display: flex; align-items: center; justify-content: space-between; }
+    .wa-mic { width: 30px; height: 30px; border-radius: 50%; background: #00a884; color: #0b141a; font-weight: 800; font-size: 0.75rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .carousel-controls { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .carousel-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(15, 23, 42, 0.9); color: #f8fafc; font-size: 1.3rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease, border-color 0.2s ease; }
+    .carousel-btn:hover { background: rgba(254, 44, 85, 0.22); border-color: rgba(254, 44, 85, 0.5); }
+
+    .carousel-dots { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(148, 163, 184, 0.35); cursor: pointer; transition: width 0.22s ease, background 0.22s ease; }
+    .dot.active { width: 22px; background: linear-gradient(90deg, #fe2c55, #3b82f6); }
+
+    .pillars-list { display: flex; flex-direction: column; gap: 11px; }
+    .pillar-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-subtle); backdrop-filter: blur(10px); }
+    .pillar-num { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 900; color: #ffffff; background: linear-gradient(135deg, rgba(254, 44, 85, 0.85), rgba(37, 99, 235, 0.85)); }
+    .pillar-item h3 { font-size: 0.96rem; font-weight: 700; color: #f8fafc; margin-bottom: 3px; }
+    .pillar-item p { font-size: 0.84rem; color: var(--text-muted); }
+
+    .offer-box-card {
+      text-align: center;
+      border-radius: 22px;
+      padding: 26px 20px;
+      background: linear-gradient(180deg, rgba(16, 24, 40, 0.92), rgba(8, 12, 22, 0.96));
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .offer-top-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(254, 44, 85, 0.16);
+      border: 1px solid rgba(254, 44, 85, 0.45);
+      color: #ff758f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .offer-main-title {
+      margin-top: 14px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .offer-desc {
+      margin: 8px auto 18px;
+      max-width: 420px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .checklist-box {
+      text-align: left;
+      max-width: 430px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .check-mark {
+      color: #60a5fa;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .price-anchor {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .price-installment {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .price-installment span {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-right: 4px;
+    }
+
+    .price-cash {
+      margin-top: 6px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .offer-trust-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .footer { margin-top: 36px; text-align: center; font-size: 0.78rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <svg class="blur-icon blur-tt-1" viewBox="0 0 120 120" fill="none">
+      <path d="M74 18C77 29 85 36 96 38V52C88 52 81 49 75 45V74C75 91 61 104 44 104C27 104 14 91 14 74C14 57 27 44 44 44C47 44 50 44 53 45V60C50 59 47 58 44 58C35 58 28 65 28 74C28 83 35 90 44 90C53 90 60 83 60 73V18H74Z" fill="#FE2C55" />
+      <path d="M78 14C81 25 89 32 100 34V42C89 40 81 33 78 22V70C78 87 65 100 48 100C43 100 39 99 35 97C49 98 61 86 61 71V14H78Z" fill="#25F4EE" />
+    </svg>
+    <svg class="blur-icon blur-tt-2" viewBox="0 0 120 120" fill="none">
+      <path d="M74 18C77 29 85 36 96 38V52C88 52 81 49 75 45V74C75 91 61 104 44 104C27 104 14 91 14 74C14 57 27 44 44 44C47 44 50 44 53 45V60C50 59 47 58 44 58C35 58 28 65 28 74C28 83 35 90 44 90C53 90 60 83 60 73V18H74Z" fill="#2563EB" />
+    </svg>
+    <svg class="blur-icon blur-tt-3" viewBox="0 0 120 120" fill="none">
+      <path d="M74 18C77 29 85 36 96 38V52C88 52 81 49 75 45V74C75 91 61 104 44 104C27 104 14 91 14 74C14 57 27 44 44 44C47 44 50 44 53 45V60C50 59 47 58 44 58C35 58 28 65 28 74C28 83 35 90 44 90C53 90 60 83 60 73V18H74Z" fill="#FE2C55" />
+    </svg>
+  </div>
+
+  <div class="topbar-sticky">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>MÉTODO FACILITADOR DE TEMPO</span>
+      </div>
+      <a href="#checkout" class="topbar-btn">Começar agora</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="strategy-pill">
+        <span class="strategy-dot"></span>
+        <span>ESTRATÉGIA 100% ORGÂNICA • TIKTOK SHOP</span>
+      </div>
+
+      <h1>
+        Faça Vendas Todos os Dias no <span class="hl-blue">TikTok Shop</span> com <span class="hl-red">Lives Pré-Gravadas</span> no Piloto Automático
+      </h1>
+
+      <p class="hero-sub">
+        Sem precisar aparecer ao vivo o dia inteiro, sem investir um real em tráfego pago e com estratégias de campo validadas (como mudar e isolar o IP do Wi-Fi) para reduzir violações e punições — <strong>sem promessa de milagre, mas com execução real no orgânico</strong>.
+      </p>
+
+      <div class="author-fade-wrapper">
+        <img src="IMG_0453.png" alt="Wanderson" class="author-photo" />
+      </div>
+      <p class="author-caption">Wanderson • Criador do Método</p>
+
+      <a href="#checkout" class="cta-btn">
+        QUERO APLICAR O MÉTODO AGORA &rarr;
+      </a>
+      <p class="cta-note">Acesso imediato &bull; Passo a passo direto ao ponto</p>
+    </header>
+
+    <section class="section" id="historia">
+      <span class="section-label">Bastidores &amp; Números</span>
+      <h2 class="section-title">O que a prática em live já mostrou no campo</h2>
+      <div class="glass-card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num">69</span>
+            <span class="stat-desc">vendas em uma live de 3 horas</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100+</span>
+            <span class="stat-desc">espectadores simultâneos no pico</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">169</span>
+            <span class="stat-desc">unidades vendidas em um único dia</span>
+          </div>
+        </div>
+        <div class="story-text">
+          <p>Esses números não vieram de fórmula mágica nem de orçamento alto em anúncios: vieram de ajuste de ritmo, organização de live e resposta direta ao público.</p>
+          <p>O <strong>Método Facilitador de Tempo</strong> reúne exatamente essa lógica para você parar de perder horas sem direção e aplicar um processo limpo, repetível e totalmente orgânico.</p>
+        </div>
+        <div class="proof-shots">
+          <img src="IMG_0967.jpeg" alt="Registro de resultado em live" />
+          <img src="IMG_1085.jpeg" alt="Registro de desempenho e vendas" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resultados">
+      <span class="section-label">Provas &amp; Resultados</span>
+      <h2 class="section-title">Prints e agradecimentos de quem aplica</h2>
+
+      <div class="glass-card carousel-card">
+        <div class="carousel-viewport" id="carouselViewport">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide">
+              <div class="wa-screen">
+                <div class="wa-topbar">
+                  <div class="wa-topbar-left">
+                    <span class="wa-back">&#8249;</span>
+                    <div class="wa-avatar wa-avatar-male">RM</div>
+                    <div class="wa-name-wrap">
+                      <strong>Rafael Menezes</strong>
+                      <span>online</span>
+                    </div>
+                  </div>
+                  <div class="wa-topbar-actions">
+                    <span>Cam</span>
+                    <span>Tel</span>
+                  </div>
+                </div>
+                <div class="wa-messages">
+                  <span class="wa-date-chip">Hoje</span>
+                  <div class="wa-bubble wa-bubble-in">
+                    <p>Wanderson, tô passando pra agradecer demais! Apliquei a estrutura da live gravada sem gastar com anúncio e o resultado começou a sair.</p>
+                    <div class="wa-meta"><span>14:22</span></div>
+                  </div>
+                  <div class="wa-media-bubble">
+                    <img src="prova1.jpeg" alt="Print de resultado do aluno Rafael Menezes" />
+                    <div class="wa-meta"><span>14:23</span></div>
+                  </div>
+                  <div class="wa-bubble wa-bubble-out">
+                    <span class="wa-sender">Wanderson</span>
+                    <p>Tamo junto demais, Rafael! Quando ajusta o ritmo e executa sem pressa, o resultado vem. Continua firme nesse padrão.</p>
+                    <div class="wa-meta"><span>14:25</span><span class="wa-checks">&#10003;&#10003;</span></div>
+                  </div>
+                </div>
+                <div class="wa-inputbar">
+                  <span class="wa-plus">+</span>
+                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
+                  <span class="wa-mic">MIC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="wa-screen">
+                <div class="wa-topbar">
+                  <div class="wa-topbar-left">
+                    <span class="wa-back">&#8249;</span>
+                    <div class="wa-avatar wa-avatar-female">CB</div>
+                    <div class="wa-name-wrap">
+                      <strong>Camila Batista</strong>
+                      <span>online</span>
+                    </div>
+                  </div>
+                  <div class="wa-topbar-actions">
+                    <span>Cam</span>
+                    <span>Tel</span>
+                  </div>
+                </div>
+                <div class="wa-messages">
+                  <span class="wa-date-chip">Hoje</span>
+                  <div class="wa-bubble wa-bubble-in">
+                    <p>Oi Wanderson, muito obrigada mesmo! Antes eu ficava travada sem saber o que fazer na live. Seguindo o método, o público começou a ficar e comprar.</p>
+                    <div class="wa-meta"><span>16:08</span></div>
+                  </div>
+                  <div class="wa-media-bubble">
+                    <img src="prova2.jpeg" alt="Print de resultado da aluna Camila Batista" />
+                    <div class="wa-meta"><span>16:09</span></div>
+                  </div>
+                  <div class="wa-bubble wa-bubble-out">
+                    <span class="wa-sender">Wanderson</span>
+                    <p>Parabéns, Camila! O mérito é seu por aplicar certinho sem pular etapa. Agora é manter a consistência que o jogo abre.</p>
+                    <div class="wa-meta"><span>16:12</span><span class="wa-checks">&#10003;&#10003;</span></div>
+                  </div>
+                </div>
+                <div class="wa-inputbar">
+                  <span class="wa-plus">+</span>
+                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
+                  <span class="wa-mic">MIC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="wa-screen">
+                <div class="wa-topbar">
+                  <div class="wa-topbar-left">
+                    <span class="wa-back">&#8249;</span>
+                    <div class="wa-avatar wa-avatar-male">LT</div>
+                    <div class="wa-name-wrap">
+                      <strong>Lucas Tavares</strong>
+                      <span>online</span>
+                    </div>
+                  </div>
+                  <div class="wa-topbar-actions">
+                    <span>Cam</span>
+                    <span>Tel</span>
+                  </div>
+                </div>
+                <div class="wa-messages">
+                  <span class="wa-date-chip">Hoje</span>
+                  <div class="wa-bubble wa-bubble-in">
+                    <p>Valeu demais, Wanderson! A leitura de quando ajustar o timing e manter o link ativo mudou meu dia. Processo direto e sem enrolação.</p>
+                    <div class="wa-meta"><span>19:45</span></div>
+                  </div>
+                  <div class="wa-media-bubble">
+                    <img src="prova3.jpeg" alt="Print de resultado do aluno Lucas Tavares" />
+                    <div class="wa-meta"><span>19:46</span></div>
+                  </div>
+                  <div class="wa-bubble wa-bubble-out">
+                    <span class="wa-sender">Wanderson</span>
+                    <p>Isso aí, Lucas! Sem achismo, só leitura de live e execução limpa. Bora pra cima que tem muito mais pela frente.</p>
+                    <div class="wa-meta"><span>19:48</span><span class="wa-checks">&#10003;&#10003;</span></div>
+                  </div>
+                </div>
+                <div class="wa-inputbar">
+                  <span class="wa-plus">+</span>
+                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
+                  <span class="wa-mic">MIC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="wa-screen">
+                <div class="wa-topbar">
+                  <div class="wa-topbar-left">
+                    <span class="wa-back">&#8249;</span>
+                    <div class="wa-avatar wa-avatar-female">FS</div>
+                    <div class="wa-name-wrap">
+                      <strong>Fernanda Souza</strong>
+                      <span>online</span>
+                    </div>
+                  </div>
+                  <div class="wa-topbar-actions">
+                    <span>Cam</span>
+                    <span>Tel</span>
+                  </div>
+                </div>
+                <div class="wa-messages">
+                  <span class="wa-date-chip">Hoje</span>
+                  <div class="wa-bubble wa-bubble-in">
+                    <p>Wanderson, só tenho a agradecer! Consegui rodar as lives no orgânico e já estou vendo resultado de verdade no meu painel.</p>
+                    <div class="wa-meta"><span>21:11</span></div>
+                  </div>
+                  <div class="wa-media-bubble">
+                    <img src="prova4.jpeg" alt="Print de resultado da aluna Fernanda Souza" />
+                    <div class="wa-meta"><span>21:12</span></div>
+                  </div>
+                  <div class="wa-bubble wa-bubble-out">
+                    <span class="wa-sender">Wanderson</span>
+                    <p>Muito bom ver isso, Fernanda! Você fez o simples bem feito e o resultado respondeu. Seguimos firme!</p>
+                    <div class="wa-meta"><span>21:14</span><span class="wa-checks">&#10003;&#10003;</span></div>
+                  </div>
+                </div>
+                <div class="wa-inputbar">
+                  <span class="wa-plus">+</span>
+                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
+                  <span class="wa-mic">MIC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" id="prevSlide" aria-label="Anterior">&#8249;</button>
+          <div class="carousel-dots" id="carouselDots">
+            <button type="button" class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot" data-index="2" aria-label="Slide 3"></button>
+            <button type="button" class="dot" data-index="3" aria-label="Slide 4"></button>
+          </div>
+          <button type="button" class="carousel-btn" id="nextSlide" aria-label="Próximo">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pilares">
+      <span class="section-label">O Que Você Vai Dominar</span>
+      <h2 class="section-title">Mapa dos 5 Pilares do Método Facilitador de Tempo</h2>
+
+      <div class="pillars-list">
+        <div class="pillar-item">
+          <span class="pillar-num">01</span>
+          <div>
+            <h3>Estrutura de Live Gravada sem Complicação</h3>
+            <p>Como organizar o fluxo e a transmissão para rodar com clareza e sem depender de improviso constante.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item">
+          <span class="pillar-num">02</span>
+          <div>
+            <h3>Estratégias de Campo Contra Violações e Punições</h3>
+            <p>Como mudar e isolar o endereço de IP do Wi-Fi e aplicar rotinas validadas para reduzir punições — não faz milagre, mas ajuda a evitar bloqueios no dia a dia.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item">
+          <span class="pillar-num">03</span>
+          <div>
+            <h3>Leitura de Ritmo, Retenção e Cliques</h3>
+            <p>Como identificar quando o público esfria, ajustar o timing e manter o link ativo nas horas certas.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item">
+          <span class="pillar-num">04</span>
+          <div>
+            <h3>Execução 100% Orgânica (Sem Tráfego Pago)</h3>
+            <p>Você faz live sem gastar com anúncios — todo o retorno do método vem de alcance e execução orgânica.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item">
+          <span class="pillar-num">05</span>
+          <div>
+            <h3>Rotina Sustentável &amp; Escala de Tempo</h3>
+            <p>Como encaixar o processo na rotina diária sem se queimar, mantendo consistência de verdade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checkout">
+      <div class="offer-box-card">
+        <span class="offer-top-pill">ACESSO COMPLETO + ATUALIZAÇÕES</span>
+        <h2 class="offer-main-title">Método Facilitador de Tempo</h2>
+        <p class="offer-desc">Tudo o que você precisa para vender no TikTok Shop com lives pré-gravadas 100% no orgânico</p>
+
+        <div class="checklist-box">
+          <div class="check-row">
+            <span class="check-mark">&#10003;</span>
+            <span>Acesso completo aos 5 pilares passo a passo</span>
+          </div>
+          <div class="check-row">
+            <span class="check-mark">&#10003;</span>
+            <span>Estratégia 100% orgânica (zero gasto com anúncios)</span>
+          </div>
+          <div class="check-row">
+            <span class="check-mark">&#10003;</span>
+            <span>Modelo de estrutura para lives pré-gravadas</span>
+          </div>
+          <div class="check-row">
+            <span class="check-mark">&#10003;</span>
+            <span>Acesso imediato no celular ou computador</span>
+          </div>
+        </div>
+
+        <div class="price-anchor">De R$ 297,00 por apenas</div>
+        <div class="price-installment"><span>12x de</span>R$ 14,76</div>
+        <div class="price-cash">ou R$ 147,00 à vista no Pix ou Cartão</div>
+
+        <a href="#checkout" id="buyButton" class="cta-btn">
+          GARANTIR MINHA VAGA AGORA &rarr;
+        </a>
+
+        <div class="offer-trust-row">
+          <span>&#9681; Garantia incondicional de 7 dias</span>
+          <span>&#128274; Compra 100% segura</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Wanderson &bull; Método Facilitador de Tempo</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const track = document.getElementById('carouselTrack');
+      const viewport = document.getElementById('carouselViewport');
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      const dots = Array.from(document.querySelectorAll('#carouselDots .dot'));
+      const totalSlides = track ? track.children.length : 0;
+      let currentIndex = 0;
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      function updateCarousel(index) {
+        if (!track || totalSlides === 0) return;
+        currentIndex = (index + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const targetIdx = Number(dot.getAttribute('data-index'));
+          if (!Number.isNaN(targetIdx)) updateCarousel(targetIdx);
+        });
+      });
+
+      if (viewport) {
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          const diff = touchStartX - touchEndX;
+          if (Math.abs(diff) > 40) {
+            if (diff > 0) {
+              updateCarousel(currentIndex + 1);
+            } else {
+              updateCarousel(currentIndex - 1);
+            }
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
