@@ -104,6 +104,20 @@
       border-radius: 50%;
       background: var(--tt-red);
       box-shadow: 0 0 10px var(--tt-red);
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 10px var(--tt-red), 0 0 16px rgba(254, 44, 85, 0.7);
+      }
+      50% {
+        opacity: 0.25;
+        transform: scale(0.82);
+        box-shadow: 0 0 3px var(--tt-red);
+      }
     }
 
     .topbar-btn {
@@ -253,21 +267,23 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       backdrop-filter: blur(12px);
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      min-width: 0;
+      overflow: hidden;
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .stat-box { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(59, 130, 246, 0.24); border-radius: 14px; padding: 12px 8px; text-align: center; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(59, 130, 246, 0.24); border-radius: 14px; padding: 12px 8px; text-align: center; min-width: 0; }
     .stat-num { display: block; font-size: 1.18rem; font-weight: 900; background: linear-gradient(90deg, #60a5fa, #fe2c55); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .stat-desc { display: block; font-size: 0.71rem; color: var(--text-muted); margin-top: 3px; line-height: 1.25; }
+    .stat-desc { display: block; font-size: 0.71rem; color: var(--text-muted); margin-top: 3px; line-height: 1.25; overflow-wrap: anywhere; }
 
     .story-text p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 12px; }
     .story-text p:last-child { margin-bottom: 0; }
 
-    .proof-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .proof-shots img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .proof-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .proof-shots img { width: 100%; max-width: 100%; height: 180px; object-fit: contain; background: rgba(11, 20, 26, 0.85); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); display: block; }
 
     .carousel-card { padding: 12px; }
     .carousel-viewport { overflow: hidden; border-radius: 16px; position: relative; }
@@ -290,10 +306,11 @@
       padding: 10px 12px;
       background: #111b21;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 8px;
     }
 
     .wa-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .wa-back { color: #aebac1; font-size: 1.15rem; line-height: 1; padding-right: 2px; }
+    .wa-back { color: #aebac1; font-size: 1.25rem; line-height: 1; padding-right: 2px; flex-shrink: 0; }
 
     .wa-avatar {
       width: 36px;
@@ -302,38 +319,92 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #ffffff;
+      background: #123244;
+      color: #53bdeb;
       flex-shrink: 0;
     }
-
-    .wa-avatar-male { background: #2b5278; }
-    .wa-avatar-female { background: #7a2e4d; }
 
     .wa-name-wrap { display: flex; flex-direction: column; min-width: 0; }
     .wa-name-wrap strong { font-size: 0.9rem; font-weight: 700; color: #e9edef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wa-name-wrap span { font-size: 0.68rem; color: #8696a0; }
 
-    .wa-topbar-actions { display: flex; align-items: center; gap: 14px; color: #aebac1; font-size: 0.85rem; font-weight: 600; flex-shrink: 0; }
+    .wa-topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #1f2c34;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #e9edef;
+      flex-shrink: 0;
+    }
+
     .wa-messages { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 
     .wa-date-chip { align-self: center; background: #182229; color: #8696a0; font-size: 0.68rem; font-weight: 600; padding: 3px 10px; border-radius: 7px; margin-bottom: 2px; }
-    .wa-bubble { max-width: 86%; padding: 8px 10px 6px; border-radius: 8px; font-size: 0.84rem; line-height: 1.4; }
+    .wa-bubble { max-width: 86%; padding: 8px 10px 6px; border-radius: 8px; font-size: 0.84rem; line-height: 1.4; overflow-wrap: anywhere; }
     .wa-bubble-in { align-self: flex-start; background: #202c33; color: #e9edef; border-top-left-radius: 2px; }
     .wa-bubble-out { align-self: flex-end; background: #005c4b; color: #e9edef; border-top-right-radius: 2px; }
     .wa-sender { display: block; font-size: 0.68rem; font-weight: 700; color: #53bdeb; margin-bottom: 2px; }
 
     .wa-media-bubble { align-self: flex-start; max-width: 82%; background: #202c33; border-radius: 8px; border-top-left-radius: 2px; padding: 5px; overflow: hidden; }
-    .wa-media-bubble img { width: 100%; max-height: 215px; object-fit: contain; background: #0b141a; border-radius: 6px; display: block; }
+    .wa-media-bubble img { width: 100%; max-width: 100%; max-height: 215px; object-fit: contain; background: #0b141a; border-radius: 6px; display: block; }
 
     .wa-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 3px; font-size: 0.66rem; color: rgba(233, 237, 239, 0.65); }
     .wa-checks { color: #53bdeb; font-weight: 700; letter-spacing: -1px; }
 
-    .wa-inputbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #111b21; border-top: 1px solid rgba(255, 255, 255, 0.06); color: #8696a0; font-size: 0.78rem; }
-    .wa-plus { font-size: 1.15rem; color: #8696a0; line-height: 1; }
-    .wa-field { flex: 1; background: #202c33; border-radius: 18px; padding: 7px 12px; color: #8696a0; font-size: 0.75rem; display: flex; align-items: center; justify-content: space-between; }
-    .wa-mic { width: 30px; height: 30px; border-radius: 50%; background: #00a884; color: #0b141a; font-weight: 800; font-size: 0.75rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .wa-inputbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #0b141a;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #aebac1;
+    }
+
+    .wa-plus { font-size: 1.35rem; color: #e9edef; line-height: 1; padding: 0 2px; flex-shrink: 0; }
+    .wa-field {
+      flex: 1;
+      min-width: 0;
+      background: #202c33;
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: #8696a0;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wa-sticker {
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #aebac1;
+      border-radius: 4px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .wa-camera {
+      display: inline-flex;
+      align-items: center;
+      color: #e9edef;
+      flex-shrink: 0;
+    }
+
+    .wa-mic {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #111b21;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
     .carousel-controls { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .carousel-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(15, 23, 42, 0.9); color: #f8fafc; font-size: 1.3rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease, border-color 0.2s ease; }
@@ -410,33 +481,45 @@
       flex-shrink: 0;
     }
 
-    .price-anchor {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      text-decoration: line-through;
-      margin-bottom: 4px;
+    .price-box {
+      margin: 0 auto 20px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .price-installment {
-      font-size: 2.35rem;
+      font-size: 1.45rem;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.25;
       color: #ffffff;
-    }
-
-    .price-installment span {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-right: 4px;
     }
 
     .price-cash {
       margin-top: 6px;
-      margin-bottom: 20px;
-      font-size: 0.88rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .payment-methods {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .payment-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: #cbd5e1;
     }
 
     .offer-trust-row {
@@ -539,20 +622,23 @@
       <div class="glass-card carousel-card">
         <div class="carousel-viewport" id="carouselViewport">
           <div class="carousel-track" id="carouselTrack">
+            <!-- Print 1 -->
             <div class="carousel-slide">
               <div class="wa-screen">
                 <div class="wa-topbar">
                   <div class="wa-topbar-left">
                     <span class="wa-back">&#8249;</span>
-                    <div class="wa-avatar wa-avatar-male">RM</div>
+                    <div class="wa-avatar" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                    </div>
                     <div class="wa-name-wrap">
                       <strong>Rafael Menezes</strong>
                       <span>online</span>
                     </div>
                   </div>
-                  <div class="wa-topbar-actions">
-                    <span>Cam</span>
-                    <span>Tel</span>
+                  <div class="wa-topbar-actions" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/></svg>
                   </div>
                 </div>
                 <div class="wa-messages">
@@ -573,26 +659,34 @@
                 </div>
                 <div class="wa-inputbar">
                   <span class="wa-plus">+</span>
-                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
-                  <span class="wa-mic">MIC</span>
+                  <div class="wa-field"><span>Mensagem</span><span class="wa-sticker"></span></div>
+                  <span class="wa-camera" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </span>
+                  <span class="wa-mic" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2"/></svg>
+                  </span>
                 </div>
               </div>
             </div>
 
+            <!-- Print 2 -->
             <div class="carousel-slide">
               <div class="wa-screen">
                 <div class="wa-topbar">
                   <div class="wa-topbar-left">
                     <span class="wa-back">&#8249;</span>
-                    <div class="wa-avatar wa-avatar-female">CB</div>
+                    <div class="wa-avatar" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                    </div>
                     <div class="wa-name-wrap">
                       <strong>Camila Batista</strong>
                       <span>online</span>
                     </div>
                   </div>
-                  <div class="wa-topbar-actions">
-                    <span>Cam</span>
-                    <span>Tel</span>
+                  <div class="wa-topbar-actions" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/></svg>
                   </div>
                 </div>
                 <div class="wa-messages">
@@ -613,26 +707,34 @@
                 </div>
                 <div class="wa-inputbar">
                   <span class="wa-plus">+</span>
-                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
-                  <span class="wa-mic">MIC</span>
+                  <div class="wa-field"><span>Mensagem</span><span class="wa-sticker"></span></div>
+                  <span class="wa-camera" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </span>
+                  <span class="wa-mic" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2"/></svg>
+                  </span>
                 </div>
               </div>
             </div>
 
+            <!-- Print 3 -->
             <div class="carousel-slide">
               <div class="wa-screen">
                 <div class="wa-topbar">
                   <div class="wa-topbar-left">
                     <span class="wa-back">&#8249;</span>
-                    <div class="wa-avatar wa-avatar-male">LT</div>
+                    <div class="wa-avatar" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                    </div>
                     <div class="wa-name-wrap">
                       <strong>Lucas Tavares</strong>
                       <span>online</span>
                     </div>
                   </div>
-                  <div class="wa-topbar-actions">
-                    <span>Cam</span>
-                    <span>Tel</span>
+                  <div class="wa-topbar-actions" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/></svg>
                   </div>
                 </div>
                 <div class="wa-messages">
@@ -653,26 +755,34 @@
                 </div>
                 <div class="wa-inputbar">
                   <span class="wa-plus">+</span>
-                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
-                  <span class="wa-mic">MIC</span>
+                  <div class="wa-field"><span>Mensagem</span><span class="wa-sticker"></span></div>
+                  <span class="wa-camera" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </span>
+                  <span class="wa-mic" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2"/></svg>
+                  </span>
                 </div>
               </div>
             </div>
 
+            <!-- Print 4 -->
             <div class="carousel-slide">
               <div class="wa-screen">
                 <div class="wa-topbar">
                   <div class="wa-topbar-left">
                     <span class="wa-back">&#8249;</span>
-                    <div class="wa-avatar wa-avatar-female">FS</div>
+                    <div class="wa-avatar" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                    </div>
                     <div class="wa-name-wrap">
                       <strong>Fernanda Souza</strong>
                       <span>online</span>
                     </div>
                   </div>
-                  <div class="wa-topbar-actions">
-                    <span>Cam</span>
-                    <span>Tel</span>
+                  <div class="wa-topbar-actions" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/></svg>
                   </div>
                 </div>
                 <div class="wa-messages">
@@ -693,8 +803,13 @@
                 </div>
                 <div class="wa-inputbar">
                   <span class="wa-plus">+</span>
-                  <div class="wa-field"><span>Mensagem</span><span>[=]</span></div>
-                  <span class="wa-mic">MIC</span>
+                  <div class="wa-field"><span>Mensagem</span><span class="wa-sticker"></span></div>
+                  <span class="wa-camera" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </span>
+                  <span class="wa-mic" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2"/></svg>
+                  </span>
                 </div>
               </div>
             </div>
@@ -774,91 +889,75 @@
           </div>
           <div class="check-row">
             <span class="check-mark">&#10003;</span>
-            <span>Estratégia 100% orgânica (zero gasto com anúncios)</span>
+            <span>Estratégia 100% orgânica (zero gasto com tráfego pago)</span>
           </div>
           <div class="check-row">
             <span class="check-mark">&#10003;</span>
-            <span>Modelo de estrutura para lives pré-gravadas</span>
+            <span>Rotina de lives pré-gravadas e isolamento de IP no Wi-Fi</span>
           </div>
           <div class="check-row">
             <span class="check-mark">&#10003;</span>
-            <span>Acesso imediato no celular ou computador</span>
+            <span>Atualizações incluídas conforme novas práticas de campo</span>
           </div>
         </div>
 
-        <div class="price-anchor">De R$ 297,00 por apenas</div>
-        <div class="price-installment"><span>12x de</span>R$ 14,76</div>
-        <div class="price-cash">ou R$ 147,00 à vista no Pix ou Cartão</div>
+        <div class="price-box">
+          <div class="price-installment">Pode dividir até 12x no cartão</div>
+          <div class="price-cash">ou R$ 147,00 à vista</div>
+          <div class="payment-methods">
+            <span class="payment-tag">Pix</span>
+            <span class="payment-tag">Cartão de crédito</span>
+            <span class="payment-tag">Até 12x</span>
+          </div>
+        </div>
 
-        <a href="#checkout" id="buyButton" class="cta-btn">
-          GARANTIR MINHA VAGA AGORA &rarr;
+        <!-- Substitua o href="#" pelo link do seu checkout -->
+        <a href="#" class="cta-btn" target="_blank" rel="noopener noreferrer">
+          GARANTIR MEU ACESSO AGORA &rarr;
         </a>
 
         <div class="offer-trust-row">
-          <span>&#9681; Garantia incondicional de 7 dias</span>
-          <span>&#128274; Compra 100% segura</span>
+          <span>Acesso imediato</span>
+          <span>&bull;</span>
+          <span>Pix e Cartão</span>
+          <span>&bull;</span>
+          <span>100% orgânico</span>
         </div>
       </div>
     </section>
-
-    <footer class="footer">
-      <p>Wanderson &bull; Método Facilitador de Tempo</p>
-    </footer>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      Método Facilitador de Tempo &bull; metodofacilitadordetempo.com.br
+    </div>
+  </footer>
 
   <script>
     (function () {
       const track = document.getElementById('carouselTrack');
-      const viewport = document.getElementById('carouselViewport');
       const prevBtn = document.getElementById('prevSlide');
       const nextBtn = document.getElementById('nextSlide');
       const dots = Array.from(document.querySelectorAll('#carouselDots .dot'));
-      const totalSlides = track ? track.children.length : 0;
+      const totalSlides = dots.length;
       let currentIndex = 0;
-      let touchStartX = 0;
-      let touchEndX = 0;
 
       function updateCarousel(index) {
-        if (!track || totalSlides === 0) return;
         currentIndex = (index + totalSlides) % totalSlides;
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
         dots.forEach((dot, idx) => {
           dot.classList.toggle('active', idx === currentIndex);
         });
       }
 
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
-      }
-
+      prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
+      nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
       dots.forEach((dot) => {
         dot.addEventListener('click', () => {
-          const targetIdx = Number(dot.getAttribute('data-index'));
-          if (!Number.isNaN(targetIdx)) updateCarousel(targetIdx);
+          const idx = Number(dot.getAttribute('data-index'));
+          updateCarousel(idx);
         });
       });
-
-      if (viewport) {
-        viewport.addEventListener('touchstart', (e) => {
-          touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        viewport.addEventListener('touchend', (e) => {
-          touchEndX = e.changedTouches[0].screenX;
-          const diff = touchStartX - touchEndX;
-          if (Math.abs(diff) > 40) {
-            if (diff > 0) {
-              updateCarousel(currentIndex + 1);
-            } else {
-              updateCarousel(currentIndex - 1);
-            }
-          }
-        }, { passive: true });
-      }
     })();
   </script>
 </body>
